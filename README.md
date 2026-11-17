@@ -1,20 +1,113 @@
-The purpose of this repository is to replicate the analyses associated with the manuscript:
+# Northern Bobwhite Habitat Suitability and Abundance Analysis
 
-Parvin, L.K., K. Blake, S.K. Abubakar, J. Hall, L. Narine, M. Smith, and J.J. Valente. [in prep]. *Local habitat improvement is insufficient to offset Northern Bobwhite declines on managed public lands.*
+This repository contains the data and code used to reproduce analyses associated with the manuscript:
 
-This repository contains the data and code used to evaluate long-term changes in Northern Bobwhite (*Colinus virginianus*) habitat suitability and abundance across publicly managed lands in Alabama. The workflow fits a temporally validated Random Forest habitat-suitability model, projects suitability under historic and contemporary conditions, quantifies temporal habitat change, and uses hierarchical N-mixture models to test whether changes in abundance can be explained by local habitat suitability and survey period.
+**Parvin, L.K., K. Blake, S.K. Abubakar, J. Hall, L. Narine, M. Smith, and J.J. Valente. [in prep]. _Local habitat improvement is insufficient to offset Northern Bobwhite declines on managed public lands._**
 
-Environmental predictor rasters and the presence–pseudo-absence datasets used for habitat-suitability modeling are stored in the `data` folder. The repository also includes the historic and contemporary bird-survey and point-location datasets used for the abundance analysis, as well as two saved prediction rasters: `nobo_prediction_t1_masked.tif` and `nobo_prediction_t2_masked.tif`. These rasters represent predicted habitat suitability under historic and contemporary conditions and are read directly by the workflow to reduce computation time. Code for regenerating them is retained in the script.
+## Overview
 
-To replicate the analyses, run `finalAnalysis.R` from beginning to end in a fresh R session. The script:
+This study evaluates long-term changes in Northern Bobwhite (*Colinus virginianus*) habitat suitability and abundance across publicly managed lands in Alabama.
 
-1. Loads and processes historic and contemporary environmental and survey data.
-2. Fits and evaluates the final Random Forest habitat-suitability model using temporally independent historic data.
-3. Generates and summarizes continuous changes in habitat suitability across the study area and individual management properties.
-4. Evaluates retained predictors and reduced non-collinear model sets.
-5. Constructs repeated bobwhite counts from three consecutive 4-minute intervals within each 12-minute survey.
-6. Fits N-mixture models relating abundance to local habitat suitability, survey period, and their interaction while modeling detection separately.
-7. Compares Poisson and negative-binomial abundance distributions, evaluates model fit using parametric bootstrap simulations, and conducts an independent 2026 sensitivity analysis.
-8. Calculates effect sizes and contrasts describing temporal changes in abundance and the habitat improvement required to offset those changes.
+The analytical workflow has two primary components:
 
-For exact reproduction of the goodness-of-fit results reported in the manuscript, set `GOFNSim <- 100`.
+1. **Habitat-suitability modeling**
+   - Fits a Random Forest presence–pseudo-absence model using contemporary survey data.
+   - Evaluates model discrimination using temporally independent historic data.
+   - Projects the fitted model onto historic and contemporary landscape conditions.
+   - Quantifies temporal changes in predicted habitat suitability across the study area and individual management properties.
+   - Evaluates retained predictors and reduced predictor sets used as collinearity sensitivity analyses.
+
+2. **Abundance modeling**
+   - Uses repeated bobwhite counts from three consecutive 4-minute intervals within each 12-minute point-count visit.
+   - Fits hierarchical N-mixture models that separately estimate abundance and detection.
+   - Relates abundance to local habitat suitability, survey period, and their interaction.
+   - Compares Poisson and Negative Binomial abundance distributions.
+   - Evaluates model goodness-of-fit using parametric-bootstrap simulations.
+   - Conducts a sensitivity analysis using 2026 surveys that were independent of habitat-suitability model development.
+   - Estimates temporal changes in predicted abundance and the increase in habitat suitability required to offset those changes.
+
+## Repository contents
+
+The main repository contains:
+
+- `codeForJWM.R` — complete analysis script.
+- `bobwhiteDeclinesTmp.Rproj` — RStudio project file.
+- `nobo_prediction_t1_masked.tif` — saved historic habitat-suitability predictions.
+- `nobo_prediction_t2_masked.tif` — saved contemporary habitat-suitability predictions.
+- `data/` — input data, environmental predictor rasters, and associated metadata.
+- `README.md` — repository documentation.
+
+The `data/` directory contains:
+
+- Historic and contemporary environmental predictor rasters used in habitat-suitability modeling.
+- Contemporary presence–pseudo-absence training data for the Random Forest model.
+- Temporally independent historic presence–pseudo-absence data used for model evaluation.
+- The processed visit-level Northern Bobwhite dataset used for the abundance analysis.
+- Metadata describing the analysis datasets.
+
+The two habitat-suitability prediction rasters are provided in the repository root to reduce computation time. The analysis script reads these saved rasters by default. Code used to regenerate both rasters from the fitted Random Forest model is retained in `codeForJWM.R` but is commented out.
+
+## Reproducing the analyses
+
+Open `bobwhiteDeclinesTmp.Rproj` in RStudio, or otherwise set the repository root as the working directory, and run:
+
+`codeForJWM.R`
+
+from beginning to end in a fresh R session.
+
+The script:
+
+1. Loads historic and contemporary environmental predictors.
+2. Fits and evaluates the final Random Forest habitat-suitability model.
+3. Evaluates model discrimination using temporally independent historic data.
+4. Summarizes changes in predicted habitat suitability across the study area and individual management properties.
+5. Evaluates correlations among retained predictors and fits reduced-predictor sensitivity models.
+6. Loads and prepares the analysis-ready bobwhite abundance dataset.
+7. Fits candidate Poisson and Negative Binomial N-mixture models.
+8. Evaluates model goodness-of-fit using parametric-bootstrap simulations.
+9. Conducts an independent-2026 abundance sensitivity analysis.
+10. Calculates habitat effect sizes, temporal abundance contrasts, and the habitat-suitability increases required to offset predicted abundance declines.
+
+## Goodness-of-fit simulations
+
+Parametric-bootstrap goodness-of-fit testing is computationally intensive. To reduce run time for reviewers, the shared version of `codeForJWM.R` uses:
+
+```r
+GOFNSim <- 2L
+```
+
+The goodness-of-fit results reported in the manuscript were generated using **100 simulations**.
+
+To reproduce the manuscript goodness-of-fit results, change this line to:
+
+```r
+GOFNSim <- 100L
+```
+
+before running the analysis.
+
+## R packages
+
+The analysis uses the following R packages:
+
+- `tidyverse`
+- `dplyr`
+- `tidyr`
+- `tibble`
+- `readxl`
+- `terra`
+- `sf`
+- `randomForest`
+- `unmarked`
+- `pROC`
+- `caret`
+- `corrplot`
+- `car`
+- `viridis`
+- `ggplot2`
+
+Package installation is not performed automatically by the analysis script.
+
+## Data notes
+
+The shared datasets contain the information required to reproduce the analyses presented in the manuscript. Metadata files in the `data/` directory provide descriptions of variables, units, identifiers, and the roles of individual datasets in the analysis.
