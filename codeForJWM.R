@@ -22,7 +22,7 @@
 #
 # PART II. ABUNDANCE MODELING
 #   - Uses repeated within-visit bobwhite counts to fit hierarchical N-mixture
-#     models that separately estimate abundance and detection.
+#     models that separately estimate abundance and detection.  
 #   - Relates abundance to local habitat suitability, survey period, and their
 #     interaction.
 #   - Compares Poisson and Negative Binomial abundance distributions and
@@ -390,16 +390,13 @@ testData$NOBO  <- factor(testData$NOBO,  levels = c(0, 1))
 # These predictors yielded the lowest OOB Error Rate of combinations tested
 # ----------------------
 final_vars <- c(
-  # Core predictors
   "northingPredictor", 
   "propShrub900m", 
   "treeCover", 
   "elevation",
-  
-  # Next best
-  "propShrub450m", "propDecid3.6km", "propBurn3.6km",
-  
-  # Extras
+  "propShrub450m", 
+  "propDecid3.6km", 
+  "propBurn3.6km",
   "propDecid1.8km"
 )
 
