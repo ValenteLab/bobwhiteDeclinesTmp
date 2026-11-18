@@ -41,6 +41,17 @@
 #     saved outputs to reduce computation time.
 #   - Code used to regenerate those prediction rasters from the fitted Random
 #     Forest model is retained below for full reproducibility.
+#
+#
+# The original model-development workflow evaluated 95 candidate predictors.
+# Candidate predictor values used during model development are retained in
+# trainData.csv and testData.csv. To reduce the size of the archived data package,
+# raster files for predictors not retained in the final Random Forest model are
+# not distributed here and their loading commands are commented out below.
+#
+# The supplied raster files include all predictors required to regenerate the
+# final historic and contemporary habitat-suitability surfaces and to reproduce
+# the predictor-change summaries reported in the manuscript.
 # =============================================================================
 
 # =============================================================================
@@ -110,245 +121,443 @@ library(ggplot2)
 # Load in predictor layers (rasters)
 
 # --- Base rasters (time-invariant) ------------------------------------------
-# Elevation
+
+# Elevation -- RETAINED
 elevation <- rast("data/elevationFinal.tif")
-# Latitude
+
+# Latitude -- RETAINED
 northingPredictor <- init(elevation, fun = "y")
-# Slope
-slope <- rast("data/slopeFinal.tif")
-# Aspect
-aspect <- rast("data/aspectFinal.tif")
-# Ecoregions
-ecoregions <- rast("data/ecoregionsFinal.tif")
-# Geology
-geology <- rast("data/geology_combined_labeled.tif")
+
+# Predictors evaluated during model development but not retained
+# slope <- rast("data/slopeFinal.tif")
+# aspect <- rast("data/aspectFinal.tif")
+# ecoregions <- rast("data/ecoregionsFinal.tif")
+# geology <- rast("data/geology_combined_labeled.tif")
 
 # Time 1 layers correspond to the historic period used for temporal projection.
 # These rasters represent landscape conditions near the original survey window
 # and are later combined into the full historic predictor stack.
 
-# --- Time 1 (2008–2010) -------------------------------------------------
-# NLCD
-nlcd2008 <- rast("data/nlcd2008Final.tif")
+# --- Time 1 (2008–2010) -----------------------------------------------------
+
+# NLCD categorical land cover -- not retained
+# nlcd2008 <- rast("data/nlcd2008Final.tif")
+
 # --- Open ---
-nlcd2008_open_prop450 <- rast("data/nlcd2008_open_prop450Final.tif")
-nlcd2008_open_prop900 <- rast("data/nlcd2008_open_prop900Final.tif")
-nlcd2008_open_prop1800 <- rast("data/nlcd2008_open_prop1800Final.tif")
-nlcd2008_open_prop3600 <- rast("data/nlcd2008_open_prop3600Final.tif")
-nlcd2008_open_prop7200 <- rast("data/nlcd2008_open_prop7200Final.tif")
+# nlcd2008_open_prop450 <- rast("data/nlcd2008_open_prop450Final.tif")
+# nlcd2008_open_prop900 <- rast("data/nlcd2008_open_prop900Final.tif")
+# nlcd2008_open_prop1800 <- rast("data/nlcd2008_open_prop1800Final.tif")
+# nlcd2008_open_prop3600 <- rast("data/nlcd2008_open_prop3600Final.tif")
+# nlcd2008_open_prop7200 <- rast("data/nlcd2008_open_prop7200Final.tif")
 
 # --- Developed ---
-nlcd2008_dev_prop450 <- rast("data/nlcd2008_dev_prop450Final.tif")
-nlcd2008_dev_prop900 <- rast("data/nlcd2008_dev_prop900Final.tif")
-nlcd2008_dev_prop1800 <- rast("data/nlcd2008_dev_prop1800Final.tif")
-nlcd2008_dev_prop3600 <- rast("data/nlcd2008_dev_prop3600Final.tif")
-nlcd2008_dev_prop7200 <- rast("data/nlcd2008_dev_prop7200Final.tif")
+# nlcd2008_dev_prop450 <- rast("data/nlcd2008_dev_prop450Final.tif")
+# nlcd2008_dev_prop900 <- rast("data/nlcd2008_dev_prop900Final.tif")
+# nlcd2008_dev_prop1800 <- rast("data/nlcd2008_dev_prop1800Final.tif")
+# nlcd2008_dev_prop3600 <- rast("data/nlcd2008_dev_prop3600Final.tif")
+# nlcd2008_dev_prop7200 <- rast("data/nlcd2008_dev_prop7200Final.tif")
 
 # --- Wetlands ---
-nlcd2008_wet_prop450 <- rast("data/nlcd2008_wet_prop450Final.tif")
-nlcd2008_wet_prop900 <- rast("data/nlcd2008_wet_prop900Final.tif")
-nlcd2008_wet_prop1800 <- rast("data/nlcd2008_wet_prop1800Final.tif")
-nlcd2008_wet_prop3600 <- rast("data/nlcd2008_wet_prop3600Final.tif")
-nlcd2008_wet_prop7200 <- rast("data/nlcd2008_wet_prop7200Final.tif")
+# nlcd2008_wet_prop450 <- rast("data/nlcd2008_wet_prop450Final.tif")
+# nlcd2008_wet_prop900 <- rast("data/nlcd2008_wet_prop900Final.tif")
+# nlcd2008_wet_prop1800 <- rast("data/nlcd2008_wet_prop1800Final.tif")
+# nlcd2008_wet_prop3600 <- rast("data/nlcd2008_wet_prop3600Final.tif")
+# nlcd2008_wet_prop7200 <- rast("data/nlcd2008_wet_prop7200Final.tif")
 
 # --- Shrub ---
+# Retained scales
 nlcd2008_shrub_prop450 <- rast("data/nlcd2008_shrub_prop450Final.tif")
 nlcd2008_shrub_prop900 <- rast("data/nlcd2008_shrub_prop900Final.tif")
-nlcd2008_shrub_prop1800 <- rast("data/nlcd2008_shrub_prop1800Final.tif")
-nlcd2008_shrub_prop3600 <- rast("data/nlcd2008_shrub_prop3600Final.tif")
-nlcd2008_shrub_prop7200 <- rast("data/nlcd2008_shrub_prop7200Final.tif")
+
+# Evaluated but not retained
+# nlcd2008_shrub_prop1800 <- rast("data/nlcd2008_shrub_prop1800Final.tif")
+# nlcd2008_shrub_prop3600 <- rast("data/nlcd2008_shrub_prop3600Final.tif")
+# nlcd2008_shrub_prop7200 <- rast("data/nlcd2008_shrub_prop7200Final.tif")
 
 # --- Deciduous ---
-nlcd2008_decid_prop450 <- rast("data/nlcd2008_decid_prop450Final.tif")
-nlcd2008_decid_prop900 <- rast("data/nlcd2008_decid_prop900Final.tif")
+# Evaluated but not retained
+# nlcd2008_decid_prop450 <- rast("data/nlcd2008_decid_prop450Final.tif")
+# nlcd2008_decid_prop900 <- rast("data/nlcd2008_decid_prop900Final.tif")
+
+# Retained scales
 nlcd2008_decid_prop1800 <- rast("data/nlcd2008_decid_prop1800Final.tif")
 nlcd2008_decid_prop3600 <- rast("data/nlcd2008_decid_prop3600Final.tif")
-nlcd2008_decid_prop7200 <- rast("data/nlcd2008_decid_prop7200Final.tif")
+
+# Evaluated but not retained
+# nlcd2008_decid_prop7200 <- rast("data/nlcd2008_decid_prop7200Final.tif")
 
 # --- Evergreen ---
-nlcd2008_evergreen_prop450 <- rast("data/nlcd2008_evergreen_prop450Final.tif")
-nlcd2008_evergreen_prop900 <- rast("data/nlcd2008_evergreen_prop900Final.tif")
-nlcd2008_evergreen_prop1800 <- rast("data/nlcd2008_evergreen_prop1800Final.tif")
-nlcd2008_evergreen_prop3600 <- rast("data/nlcd2008_evergreen_prop3600Final.tif")
-nlcd2008_evergreen_prop7200 <- rast("data/nlcd2008_evergreen_prop7200Final.tif")
+# nlcd2008_evergreen_prop450 <- rast("data/nlcd2008_evergreen_prop450Final.tif")
+# nlcd2008_evergreen_prop900 <- rast("data/nlcd2008_evergreen_prop900Final.tif")
+# nlcd2008_evergreen_prop1800 <- rast("data/nlcd2008_evergreen_prop1800Final.tif")
+# nlcd2008_evergreen_prop3600 <- rast("data/nlcd2008_evergreen_prop3600Final.tif")
+# nlcd2008_evergreen_prop7200 <- rast("data/nlcd2008_evergreen_prop7200Final.tif")
 
 # --- Mixed ---
-nlcd2008_mixed_prop450 <- rast("data/nlcd2008_mixed_prop450Final.tif")
-nlcd2008_mixed_prop900 <- rast("data/nlcd2008_mixed_prop900Final.tif")
-nlcd2008_mixed_prop1800 <- rast("data/nlcd2008_mixed_prop1800Final.tif")
-nlcd2008_mixed_prop3600 <- rast("data/nlcd2008_mixed_prop3600Final.tif")
-nlcd2008_mixed_prop7200 <- rast("data/nlcd2008_mixed_prop7200Final.tif")
+# nlcd2008_mixed_prop450 <- rast("data/nlcd2008_mixed_prop450Final.tif")
+# nlcd2008_mixed_prop900 <- rast("data/nlcd2008_mixed_prop900Final.tif")
+# nlcd2008_mixed_prop1800 <- rast("data/nlcd2008_mixed_prop1800Final.tif")
+# nlcd2008_mixed_prop3600 <- rast("data/nlcd2008_mixed_prop3600Final.tif")
+# nlcd2008_mixed_prop7200 <- rast("data/nlcd2008_mixed_prop7200Final.tif")
 
-# Custom land cover product (Abubakar, 2025) has been commented out as it was 
-# previosuly evaluated and not retained in the final model
+# Custom land-cover product was evaluated but not retained
 # adc2008 <- rast("data/adcnrLandCover2008.tif")
 
-# Tree-cover rasters include the pixel value itself and neighborhood means at
-# multiple extents, allowing canopy structure to be represented across scales.
-
-# Tree Cover
+# --- Tree Cover ---
+# Pixel-scale canopy cover -- RETAINED
 tree2008 <- rast("data/tree2008Final.tif")
-tree2008_mean450 <- rast("data/tree2008_mean450Final.tif")
-tree2008_mean900 <- rast("data/tree2008_mean900Final.tif")
-tree2008_mean1800 <- rast("data/tree2008_mean1800Final.tif")
-tree2008_mean3600 <- rast("data/tree2008_mean3600Final.tif")
-tree2008_mean7200 <- rast("data/tree2008_mean7200Final.tif")
 
-# Burn-history rasters include both binary burn layers and neighborhood-scale
-# summaries of recent fire occurrence.
+# Neighborhood canopy-cover summaries were evaluated but not retained
+# tree2008_mean450 <- rast("data/tree2008_mean450Final.tif")
+# tree2008_mean900 <- rast("data/tree2008_mean900Final.tif")
+# tree2008_mean1800 <- rast("data/tree2008_mean1800Final.tif")
+# tree2008_mean3600 <- rast("data/tree2008_mean3600Final.tif")
+# tree2008_mean7200 <- rast("data/tree2008_mean7200Final.tif")
 
-# Burns
-burns0608 <- rast("data/burns0608_binary_aligned.tif")
-burns0608_prop450 <- rast("data/burns0608_prop_450m_aligned.tif")
-burns0608_prop900 <- rast("data/burns0608_prop_900m_aligned.tif")
-burns0608_prop1800 <- rast("data/burns0608_prop_1.8km_aligned.tif")
+# --- Burns ---
+# Binary burn layer and other scales were evaluated but not retained
+# burns0608 <- rast("data/burns0608_binary_aligned.tif")
+# burns0608_prop450 <- rast("data/burns0608_prop_450m_aligned.tif")
+# burns0608_prop900 <- rast("data/burns0608_prop_900m_aligned.tif")
+# burns0608_prop1800 <- rast("data/burns0608_prop_1.8km_aligned.tif")
+
+# 3.6-km burn history -- RETAINED
 burns0608_prop3600 <- rast("data/burns0608_prop_3.6km_aligned.tif")
-burns0608_prop7200 <- rast("data/burns0608_prop_7.2km_aligned.tif")
 
+# burns0608_prop7200 <- rast("data/burns0608_prop_7.2km_aligned.tif")
 
 # Time 2 layers correspond to the contemporary period used to estimate current
 # habitat suitability and compare against the historic projection.
 
-# --- Time 2 (2021–2024 era) -------------------------------------------------
-# NLCD
-nlcd2024 <- rast("data/nlcd2024Final.tif")
+# --- Time 2 (contemporary landscape) ----------------------------------------
+
+# NLCD categorical land cover -- not retained
+# nlcd2024 <- rast("data/nlcd2024Final.tif")
+
 # --- Open ---
-nlcd2024_open_prop450 <- rast("data/nlcd2024_open_prop450Final.tif")
-nlcd2024_open_prop900 <- rast("data/nlcd2024_open_prop900Final.tif")
-nlcd2024_open_prop1800 <- rast("data/nlcd2024_open_prop1800Final.tif")
-nlcd2024_open_prop3600 <- rast("data/nlcd2024_open_prop3600Final.tif")
-nlcd2024_open_prop7200 <- rast("data/nlcd2024_open_prop7200Final.tif")
+# nlcd2024_open_prop450 <- rast("data/nlcd2024_open_prop450Final.tif")
+# nlcd2024_open_prop900 <- rast("data/nlcd2024_open_prop900Final.tif")
+# nlcd2024_open_prop1800 <- rast("data/nlcd2024_open_prop1800Final.tif")
+# nlcd2024_open_prop3600 <- rast("data/nlcd2024_open_prop3600Final.tif")
+# nlcd2024_open_prop7200 <- rast("data/nlcd2024_open_prop7200Final.tif")
 
 # --- Developed ---
-nlcd2024_dev_prop450 <- rast("data/nlcd2024_dev_prop450Final.tif")
-nlcd2024_dev_prop900 <- rast("data/nlcd2024_dev_prop900Final.tif")
-nlcd2024_dev_prop1800 <- rast("data/nlcd2024_dev_prop1800Final.tif")
-nlcd2024_dev_prop3600 <- rast("data/nlcd2024_dev_prop3600Final.tif")
-nlcd2024_dev_prop7200 <- rast("data/nlcd2024_dev_prop7200Final.tif")
+# nlcd2024_dev_prop450 <- rast("data/nlcd2024_dev_prop450Final.tif")
+# nlcd2024_dev_prop900 <- rast("data/nlcd2024_dev_prop900Final.tif")
+# nlcd2024_dev_prop1800 <- rast("data/nlcd2024_dev_prop1800Final.tif")
+# nlcd2024_dev_prop3600 <- rast("data/nlcd2024_dev_prop3600Final.tif")
+# nlcd2024_dev_prop7200 <- rast("data/nlcd2024_dev_prop7200Final.tif")
 
 # --- Wetlands ---
-nlcd2024_wet_prop450 <- rast("data/nlcd2024_wet_prop450Final.tif")
-nlcd2024_wet_prop900 <- rast("data/nlcd2024_wet_prop900Final.tif")
-nlcd2024_wet_prop1800 <- rast("data/nlcd2024_wet_prop1800Final.tif")
-nlcd2024_wet_prop3600 <- rast("data/nlcd2024_wet_prop3600Final.tif")
-nlcd2024_wet_prop7200 <- rast("data/nlcd2024_wet_prop7200Final.tif")
+# nlcd2024_wet_prop450 <- rast("data/nlcd2024_wet_prop450Final.tif")
+# nlcd2024_wet_prop900 <- rast("data/nlcd2024_wet_prop900Final.tif")
+# nlcd2024_wet_prop1800 <- rast("data/nlcd2024_wet_prop1800Final.tif")
+# nlcd2024_wet_prop3600 <- rast("data/nlcd2024_wet_prop3600Final.tif")
+# nlcd2024_wet_prop7200 <- rast("data/nlcd2024_wet_prop7200Final.tif")
 
 # --- Shrub ---
 nlcd2024_shrub_prop450 <- rast("data/nlcd2024_shrub_prop450Final.tif")
 nlcd2024_shrub_prop900 <- rast("data/nlcd2024_shrub_prop900Final.tif")
-nlcd2024_shrub_prop1800 <- rast("data/nlcd2024_shrub_prop1800Final.tif")
-nlcd2024_shrub_prop3600 <- rast("data/nlcd2024_shrub_prop3600Final.tif")
-nlcd2024_shrub_prop7200 <- rast("data/nlcd2024_shrub_prop7200Final.tif")
+
+# nlcd2024_shrub_prop1800 <- rast("data/nlcd2024_shrub_prop1800Final.tif")
+# nlcd2024_shrub_prop3600 <- rast("data/nlcd2024_shrub_prop3600Final.tif")
+# nlcd2024_shrub_prop7200 <- rast("data/nlcd2024_shrub_prop7200Final.tif")
 
 # --- Deciduous ---
-nlcd2024_decid_prop450 <- rast("data/nlcd2024_decid_prop450Final.tif")
-nlcd2024_decid_prop900 <- rast("data/nlcd2024_decid_prop900Final.tif")
+# nlcd2024_decid_prop450 <- rast("data/nlcd2024_decid_prop450Final.tif")
+# nlcd2024_decid_prop900 <- rast("data/nlcd2024_decid_prop900Final.tif")
+
 nlcd2024_decid_prop1800 <- rast("data/nlcd2024_decid_prop1800Final.tif")
 nlcd2024_decid_prop3600 <- rast("data/nlcd2024_decid_prop3600Final.tif")
-nlcd2024_decid_prop7200 <- rast("data/nlcd2024_decid_prop7200Final.tif")
+
+# nlcd2024_decid_prop7200 <- rast("data/nlcd2024_decid_prop7200Final.tif")
 
 # --- Evergreen ---
-nlcd2024_evergreen_prop450 <- rast("data/nlcd2024_evergreen_prop450Final.tif")
-nlcd2024_evergreen_prop900 <- rast("data/nlcd2024_evergreen_prop900Final.tif")
-nlcd2024_evergreen_prop1800 <- rast("data/nlcd2024_evergreen_prop1800Final.tif")
-nlcd2024_evergreen_prop3600 <- rast("data/nlcd2024_evergreen_prop3600Final.tif")
-nlcd2024_evergreen_prop7200 <- rast("data/nlcd2024_evergreen_prop7200Final.tif")
+# nlcd2024_evergreen_prop450 <- rast("data/nlcd2024_evergreen_prop450Final.tif")
+# nlcd2024_evergreen_prop900 <- rast("data/nlcd2024_evergreen_prop900Final.tif")
+# nlcd2024_evergreen_prop1800 <- rast("data/nlcd2024_evergreen_prop1800Final.tif")
+# nlcd2024_evergreen_prop3600 <- rast("data/nlcd2024_evergreen_prop3600Final.tif")
+# nlcd2024_evergreen_prop7200 <- rast("data/nlcd2024_evergreen_prop7200Final.tif")
 
 # --- Mixed ---
-nlcd2024_mixed_prop450 <- rast("data/nlcd2024_mixed_prop450Final.tif")
-nlcd2024_mixed_prop900 <- rast("data/nlcd2024_mixed_prop900Final.tif")
-nlcd2024_mixed_prop1800 <- rast("data/nlcd2024_mixed_prop1800Final.tif")
-nlcd2024_mixed_prop3600 <- rast("data/nlcd2024_mixed_prop3600Final.tif")
-nlcd2024_mixed_prop7200 <- rast("data/nlcd2024_mixed_prop7200Final.tif")
+# nlcd2024_mixed_prop450 <- rast("data/nlcd2024_mixed_prop450Final.tif")
+# nlcd2024_mixed_prop900 <- rast("data/nlcd2024_mixed_prop900Final.tif")
+# nlcd2024_mixed_prop1800 <- rast("data/nlcd2024_mixed_prop1800Final.tif")
+# nlcd2024_mixed_prop3600 <- rast("data/nlcd2024_mixed_prop3600Final.tif")
+# nlcd2024_mixed_prop7200 <- rast("data/nlcd2024_mixed_prop7200Final.tif")
 
-# Custom land cover product (Abubakar, 2025) has been commented out as it was 
-# previosuly evaluated and not retained in the final model
+# Custom land-cover product was evaluated but not retained
 # adc2024 <- rast("data/adcnrLandCover2024.tif")
 
-# Burns
-burns2224 <- rast("data/burns2224_binary_aligned.tif")
-burns2224_prop450 <- rast("data/burns2224_prop_450m_aligned.tif")
-burns2224_prop900 <- rast("data/burns2224_prop_900m_aligned.tif")
-burns2224_prop1800 <- rast("data/burns2224_prop_1.8km_aligned.tif")
+# --- Burns ---
+# burns2224 <- rast("data/burns2224_binary_aligned.tif")
+# burns2224_prop450 <- rast("data/burns2224_prop_450m_aligned.tif")
+# burns2224_prop900 <- rast("data/burns2224_prop_900m_aligned.tif")
+# burns2224_prop1800 <- rast("data/burns2224_prop_1.8km_aligned.tif")
+
 burns2224_prop3600 <- rast("data/burns2224_prop_3.6km_aligned.tif")
-burns2224_prop7200 <- rast("data/burns2224_prop_7.2km_aligned.tif")
 
-# As with T1, contemporary tree-cover rasters include the focal pixel and
-# neighborhood means at multiple extents.
+# burns2224_prop7200 <- rast("data/burns2224_prop_7.2km_aligned.tif")
 
-# Tree Cover
+# --- Tree Cover ---
 tree2023 <- rast("data/tree2023Final.tif")
-tree2023_mean450 <- rast("data/tree2023_mean450Final.tif")
-tree2023_mean900 <- rast("data/tree2023_mean900Final.tif")
-tree2023_mean1800 <- rast("data/tree2023_mean1800Final.tif")
-tree2023_mean3600 <- rast("data/tree2023_mean3600Final.tif")
-tree2023_mean7200 <- rast("data/tree2023_mean7200Final.tif")
 
-# The full T1 and T2 stacks contain all candidate predictors considered during
-# model development. The final model later subsets these stacks to final_vars
-# before generating prediction rasters.
+# tree2023_mean450 <- rast("data/tree2023_mean450Final.tif")
+# tree2023_mean900 <- rast("data/tree2023_mean900Final.tif")
+# tree2023_mean1800 <- rast("data/tree2023_mean1800Final.tif")
+# tree2023_mean3600 <- rast("data/tree2023_mean3600Final.tif")
+# tree2023_mean7200 <- rast("data/tree2023_mean7200Final.tif")
 
-# --- Time 1 Stack (2008) ----------------------------------------------------
+# The T1 and T2 stacks below contain the predictors retained in the final
+# Random Forest model. Raster layers for candidate predictors that were evaluated
+# but not retained are documented above as commented code and are omitted from
+# the archived data package to reduce file size.
+
+# --- Time 1 Stack ------------------------------------------------------------
+
 t1Stack <- c(
-  elevation, northingPredictor, slope, aspect, ecoregions, geology,
-  nlcd2008, tree2008, burns0608,
-  burns0608_prop450, burns0608_prop900, burns0608_prop1800, burns0608_prop3600, burns0608_prop7200,
-  tree2008_mean450, tree2008_mean900, tree2008_mean1800, tree2008_mean3600, tree2008_mean7200,
-  nlcd2008_open_prop450, nlcd2008_open_prop900, nlcd2008_open_prop1800, nlcd2008_open_prop3600, nlcd2008_open_prop7200,
-  nlcd2008_dev_prop450, nlcd2008_dev_prop900, nlcd2008_dev_prop1800, nlcd2008_dev_prop3600, nlcd2008_dev_prop7200,
-  nlcd2008_wet_prop450, nlcd2008_wet_prop900, nlcd2008_wet_prop1800, nlcd2008_wet_prop3600, nlcd2008_wet_prop7200,
-  nlcd2008_shrub_prop450, nlcd2008_shrub_prop900, nlcd2008_shrub_prop1800, nlcd2008_shrub_prop3600, nlcd2008_shrub_prop7200,
-  nlcd2008_decid_prop450, nlcd2008_decid_prop900, nlcd2008_decid_prop1800, nlcd2008_decid_prop3600, nlcd2008_decid_prop7200,
-  nlcd2008_evergreen_prop450, nlcd2008_evergreen_prop900, nlcd2008_evergreen_prop1800, nlcd2008_evergreen_prop3600, nlcd2008_evergreen_prop7200,
-  nlcd2008_mixed_prop450, nlcd2008_mixed_prop900, nlcd2008_mixed_prop1800, nlcd2008_mixed_prop3600, nlcd2008_mixed_prop7200
+  elevation,
+  northingPredictor,
+  # slope,
+  # aspect,
+  # ecoregions,
+  # geology,
+  # nlcd2008,
+  tree2008,
+  # burns0608,
+  
+  # burns0608_prop450,
+  # burns0608_prop900,
+  # burns0608_prop1800,
+  burns0608_prop3600,
+  # burns0608_prop7200,
+  
+  # tree2008_mean450,
+  # tree2008_mean900,
+  # tree2008_mean1800,
+  # tree2008_mean3600,
+  # tree2008_mean7200,
+  
+  # nlcd2008_open_prop450,
+  # nlcd2008_open_prop900,
+  # nlcd2008_open_prop1800,
+  # nlcd2008_open_prop3600,
+  # nlcd2008_open_prop7200,
+  
+  # nlcd2008_dev_prop450,
+  # nlcd2008_dev_prop900,
+  # nlcd2008_dev_prop1800,
+  # nlcd2008_dev_prop3600,
+  # nlcd2008_dev_prop7200,
+  
+  # nlcd2008_wet_prop450,
+  # nlcd2008_wet_prop900,
+  # nlcd2008_wet_prop1800,
+  # nlcd2008_wet_prop3600,
+  # nlcd2008_wet_prop7200,
+  
+  nlcd2008_shrub_prop450,
+  nlcd2008_shrub_prop900,
+  # nlcd2008_shrub_prop1800,
+  # nlcd2008_shrub_prop3600,
+  # nlcd2008_shrub_prop7200,
+  
+  # nlcd2008_decid_prop450,
+  # nlcd2008_decid_prop900,
+  nlcd2008_decid_prop1800,
+  nlcd2008_decid_prop3600
+  # nlcd2008_decid_prop7200,
+  
+  # nlcd2008_evergreen_prop450,
+  # nlcd2008_evergreen_prop900,
+  # nlcd2008_evergreen_prop1800,
+  # nlcd2008_evergreen_prop3600,
+  # nlcd2008_evergreen_prop7200,
+  
+  # nlcd2008_mixed_prop450,
+  # nlcd2008_mixed_prop900,
+  # nlcd2008_mixed_prop1800,
+  # nlcd2008_mixed_prop3600,
+  # nlcd2008_mixed_prop7200
 )
 
+# --- Time 2 Stack ------------------------------------------------------------
 
-# --- Time 2 Stack (2024) ----------------------------------------------------
 t2Stack <- c(
-  elevation, northingPredictor, slope, aspect, ecoregions, geology,
-  nlcd2024, tree2023, burns2224,
-  burns2224_prop450, burns2224_prop900, burns2224_prop1800, burns2224_prop3600, burns2224_prop7200,
-  tree2023_mean450, tree2023_mean900, tree2023_mean1800, tree2023_mean3600, tree2023_mean7200,
-  nlcd2024_open_prop450, nlcd2024_open_prop900, nlcd2024_open_prop1800, nlcd2024_open_prop3600, nlcd2024_open_prop7200,
-  nlcd2024_dev_prop450, nlcd2024_dev_prop900, nlcd2024_dev_prop1800, nlcd2024_dev_prop3600, nlcd2024_dev_prop7200,
-  nlcd2024_wet_prop450, nlcd2024_wet_prop900, nlcd2024_wet_prop1800, nlcd2024_wet_prop3600, nlcd2024_wet_prop7200,
-  nlcd2024_shrub_prop450, nlcd2024_shrub_prop900, nlcd2024_shrub_prop1800, nlcd2024_shrub_prop3600, nlcd2024_shrub_prop7200,
-  nlcd2024_decid_prop450, nlcd2024_decid_prop900, nlcd2024_decid_prop1800, nlcd2024_decid_prop3600, nlcd2024_decid_prop7200,
-  nlcd2024_evergreen_prop450, nlcd2024_evergreen_prop900, nlcd2024_evergreen_prop1800, nlcd2024_evergreen_prop3600, nlcd2024_evergreen_prop7200,
-  nlcd2024_mixed_prop450, nlcd2024_mixed_prop900, nlcd2024_mixed_prop1800, nlcd2024_mixed_prop3600, nlcd2024_mixed_prop7200
+  elevation,
+  northingPredictor,
+  # slope,
+  # aspect,
+  # ecoregions,
+  # geology,
+  # nlcd2024,
+  tree2023,
+  # burns2224,
+  
+  # burns2224_prop450,
+  # burns2224_prop900,
+  # burns2224_prop1800,
+  burns2224_prop3600,
+  # burns2224_prop7200,
+  
+  # tree2023_mean450,
+  # tree2023_mean900,
+  # tree2023_mean1800,
+  # tree2023_mean3600,
+  # tree2023_mean7200,
+  
+  # nlcd2024_open_prop450,
+  # nlcd2024_open_prop900,
+  # nlcd2024_open_prop1800,
+  # nlcd2024_open_prop3600,
+  # nlcd2024_open_prop7200,
+  
+  # nlcd2024_dev_prop450,
+  # nlcd2024_dev_prop900,
+  # nlcd2024_dev_prop1800,
+  # nlcd2024_dev_prop3600,
+  # nlcd2024_dev_prop7200,
+  
+  # nlcd2024_wet_prop450,
+  # nlcd2024_wet_prop900,
+  # nlcd2024_wet_prop1800,
+  # nlcd2024_wet_prop3600,
+  # nlcd2024_wet_prop7200,
+  
+  nlcd2024_shrub_prop450,
+  nlcd2024_shrub_prop900,
+  # nlcd2024_shrub_prop1800,
+  # nlcd2024_shrub_prop3600,
+  # nlcd2024_shrub_prop7200,
+  
+  # nlcd2024_decid_prop450,
+  # nlcd2024_decid_prop900,
+  nlcd2024_decid_prop1800,
+  nlcd2024_decid_prop3600
+  # nlcd2024_decid_prop7200,
+  
+  # nlcd2024_evergreen_prop450,
+  # nlcd2024_evergreen_prop900,
+  # nlcd2024_evergreen_prop1800,
+  # nlcd2024_evergreen_prop3600,
+  # nlcd2024_evergreen_prop7200,
+  
+  # nlcd2024_mixed_prop450,
+  # nlcd2024_mixed_prop900,
+  # nlcd2024_mixed_prop1800,
+  # nlcd2024_mixed_prop3600,
+  # nlcd2024_mixed_prop7200
 )
-
 # ----------------------------
 # Name layers for clarity
 # ----------------------------
 
 names(t1Stack) <- c(
-  "elevation", "northingPredictor", "slope", "aspect", "ecoregions", "geology",
-  "nlcdClass", "treeCover", "burn",
-  "propBurn450m", "propBurn900m", "propBurn1.8km", "propBurn3.6km", "propBurn7.2km",
-  "meanTree450m", "meanTree900m", "meanTree1.8km", "meanTree3.6km", "meanTree7.2km",
-  paste0("propOpen", c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propDev",  c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propWet",  c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propShrub",c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propDecid",c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propEvergreen",c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propMixed",c("450m","900m","1.8km","3.6km","7.2km"))
+  "elevation",
+  "northingPredictor",
+  # "slope",
+  # "aspect",
+  # "ecoregions",
+  # "geology",
+  # "nlcdClass",
+  "treeCover",
+  # "burn",
+  
+  # "propBurn450m",
+  # "propBurn900m",
+  # "propBurn1.8km",
+  "propBurn3.6km",
+  # "propBurn7.2km",
+  
+  # "meanTree450m",
+  # "meanTree900m",
+  # "meanTree1.8km",
+  # "meanTree3.6km",
+  # "meanTree7.2km",
+  
+  # "propOpen450m",
+  # "propOpen900m",
+  # "propOpen1.8km",
+  # "propOpen3.6km",
+  # "propOpen7.2km",
+  
+  # "propDev450m",
+  # "propDev900m",
+  # "propDev1.8km",
+  # "propDev3.6km",
+  # "propDev7.2km",
+  
+  # "propWet450m",
+  # "propWet900m",
+  # "propWet1.8km",
+  # "propWet3.6km",
+  # "propWet7.2km",
+  
+  "propShrub450m",
+  "propShrub900m",
+  # "propShrub1.8km",
+  # "propShrub3.6km",
+  # "propShrub7.2km",
+  
+  # "propDecid450m",
+  # "propDecid900m",
+  "propDecid1.8km",
+  "propDecid3.6km"
+  # "propDecid7.2km"
 )
 
 names(t2Stack) <- c(
-  "elevation", "northingPredictor", "slope", "aspect", "ecoregions", "geology",
-  "nlcdClass", "treeCover", "burn",
-  "propBurn450m", "propBurn900m", "propBurn1.8km", "propBurn3.6km", "propBurn7.2km",
-  "meanTree450m", "meanTree900m", "meanTree1.8km", "meanTree3.6km", "meanTree7.2km",
-  paste0("propOpen", c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propDev",  c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propWet",  c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propShrub",c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propDecid",c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propEvergreen",c("450m","900m","1.8km","3.6km","7.2km")),
-  paste0("propMixed",c("450m","900m","1.8km","3.6km","7.2km"))
+  "elevation",
+  "northingPredictor",
+  # "slope",
+  # "aspect",
+  # "ecoregions",
+  # "geology",
+  # "nlcdClass",
+  "treeCover",
+  # "burn",
+  
+  # "propBurn450m",
+  # "propBurn900m",
+  # "propBurn1.8km",
+  "propBurn3.6km",
+  # "propBurn7.2km",
+  
+  # "meanTree450m",
+  # "meanTree900m",
+  # "meanTree1.8km",
+  # "meanTree3.6km",
+  # "meanTree7.2km",
+  
+  # "propOpen450m",
+  # "propOpen900m",
+  # "propOpen1.8km",
+  # "propOpen3.6km",
+  # "propOpen7.2km",
+  
+  # "propDev450m",
+  # "propDev900m",
+  # "propDev1.8km",
+  # "propDev3.6km",
+  # "propDev7.2km",
+  
+  # "propWet450m",
+  # "propWet900m",
+  # "propWet1.8km",
+  # "propWet3.6km",
+  # "propWet7.2km",
+  
+  "propShrub450m",
+  "propShrub900m",
+  # "propShrub1.8km",
+  # "propShrub3.6km",
+  # "propShrub7.2km",
+  
+  # "propDecid450m",
+  # "propDecid900m",
+  "propDecid1.8km",
+  "propDecid3.6km"
+  # "propDecid7.2km"
 )
 
 # Training data are contemporary detections and pseudo-absences used to fit the
@@ -509,8 +718,8 @@ imp_df <- data.frame(
 print(imp_df)
 
 # This block is intentionally commented out. It documents how the saved T1 and
-# T2 prediction rasters were generated from the final model and full raster
-# stacks, while allowing the script to default to reading the saved rasters below.
+# T2 prediction rasters were generated from the final model and retained-predictor
+# raster stacks, while allowing the script to default to reading the saved rasters below.
 
 #----------------------------------------------------------------------
 # CODE FOR USING FINAL MODEL TO CREATE PREDICTION LAYERS COMMENTED OUT
