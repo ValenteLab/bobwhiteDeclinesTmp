@@ -39,13 +39,15 @@ The main repository contains:
 
 The `data/` directory contains:
 
-- Historic and contemporary environmental predictor rasters used in habitat-suitability modeling.
+- Historic and contemporary environmental predictor rasters required by the final Random Forest habitat-suitability model.
 - Contemporary presence–pseudo-absence training data for the Random Forest model.
 - Temporally independent historic presence–pseudo-absence data used for model evaluation.
 - The processed visit-level Northern Bobwhite dataset used for the abundance analysis.
 - Metadata describing the analysis datasets.
 
-The two habitat-suitability prediction rasters are provided in the repository root to reduce computation time. The analysis script reads these saved rasters by default. Code used to regenerate both rasters from the fitted Random Forest model is retained in `codeForJWM.R` but is commented out.
+Raster layers for candidate predictors that were evaluated during model development but were not retained in the final Random Forest model are not included in the shared archive because of file-size limitations. Values for these candidate predictors at the presence and pseudo-absence locations used during model development remain available in `trainData.csv` and `testData.csv`. The supplied raster layers include all predictors required to regenerate the final historic and contemporary habitat-suitability surfaces and reproduce the spatial analyses reported in the manuscript.
+
+The two habitat-suitability prediction rasters are provided in the repository root to reduce computation time. The analysis script reads these saved rasters by default. All environmental raster layers required to regenerate these final prediction surfaces are included in the `data/` directory. Code used to regenerate both rasters from the fitted Random Forest model is retained in `codeForJWM.R` but is commented out.
 
 ## Reproducing the analyses
 
@@ -57,7 +59,7 @@ from beginning to end in a fresh R session.
 
 The script:
 
-1. Loads historic and contemporary environmental predictors.
+1. Loads the historic and contemporary environmental predictors retained in the final habitat-suitability model.
 2. Fits and evaluates the final Random Forest habitat-suitability model.
 3. Evaluates model discrimination using temporally independent historic data.
 4. Summarizes changes in predicted habitat suitability across the study area and individual management properties.
@@ -110,4 +112,4 @@ Package installation is not performed automatically by the analysis script.
 
 ## Data notes
 
-The shared datasets contain the information required to reproduce the analyses presented in the manuscript. Metadata files in the `data/` directory provide descriptions of variables, units, identifiers, and the roles of individual datasets in the analysis.
+The shared datasets contain the information required to reproduce the analyses presented in the manuscript. Metadata files in the `data/` directory provide descriptions of variables, units, identifiers, and the roles of individual datasets in the analysis. To reduce archive size, spatial raster layers for candidate environmental predictors that were evaluated but not retained in the final Random Forest model are not included. Candidate predictor values used during model development remain available in the presence–pseudo-absence training and evaluation datasets, and all raster layers required to reproduce the final habitat-suitability predictions and downstream spatial analyses are provided.
