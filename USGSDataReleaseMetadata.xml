@@ -1,0 +1,2568 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--Record created using version 2.0.7 of the USGS Metadata Wizard tool. (https://github.com/usgs/fort-pymdwizard)-->
+<metadata>
+  <idinfo>
+    <citation>
+      <citeinfo>
+        <origin>Lucas K. Parvin</origin>
+        <origin>Jonathon J. Valente</origin>
+        <pubdate>20261130</pubdate>
+        <title>Northern Bobwhite Occurrence, Abundance, and Habitat Data in Alabama Wildlife Management Areas, 2008–2010 and 2024–2026</title>
+        <geoform>publication</geoform>
+        <onlink>https://github.com/ValenteLab/bobwhiteDeclinesTmp.git</onlink>
+      </citeinfo>
+    </citation>
+    <descript>
+      <abstract>These datasets were used to evaluate long-term changes in Northern Bobwhite (Colinus virginianus) habitat suitability and abundance across publicly managed lands in Alabama. Included is a processed visit-level Northern Bobwhite abundance dataset containing repeated counts from three consecutive 4-minute intervals within 12-minute point-count surveys conducted during historic and contemporary sampling periods. These data were used in hierarchical N-mixture models relating estimated abundance to local habitat suitability, survey period, and their interaction while accounting for variation in detection.
+
+Also included are contemporary presence–pseudo-absence training data used to fit a Random Forest habitat-suitability model and historic presence–pseudo-absence test data used to evaluate model discrimination on a temporally independent dataset. These tabular datasets contain values for the environmental predictors evaluated during habitat-suitability model development. Two raster datasets provide model-predicted relative Northern Bobwhite habitat suitability across the study area under historic (T1) and contemporary (T2) landscape conditions. These prediction rasters were used in downstream analyses to quantify temporal changes in habitat suitability, characterize local habitat conditions associated with abundance, and compare changes in habitat suitability and predicted abundance through time. Collectively, these datasets support analyses of temporal changes in Northern Bobwhite habitat and populations on intensively managed public lands in Alabama.</abstract>
+      <purpose>The data were collected so that population analyses could be done on Northern Bobwhite in Alabama. Yes, it was an appropriate use of the data.</purpose>
+    </descript>
+    <timeperd>
+      <timeinfo>
+        <rngdates>
+          <begdate>20080501</begdate>
+          <enddate>20260701</enddate>
+        </rngdates>
+      </timeinfo>
+      <current>ground condition</current>
+    </timeperd>
+    <status>
+      <progress>Complete</progress>
+      <update>None planned</update>
+    </status>
+    <spdom>
+      <descgeog>State of Alabama</descgeog>
+      <bounding>
+        <westbc>-88.2916</westbc>
+        <eastbc>-84.9683</eastbc>
+        <northbc>35.0570</northbc>
+        <southbc>30.0786</southbc>
+      </bounding>
+    </spdom>
+    <keywords>
+      <theme>
+        <themekt>ISO 19115 Topic Category</themekt>
+        <themekey>biota</themekey>
+      </theme>
+      <theme>
+        <themekt>USGS Thesaurus</themekt>
+        <themekey>relative abundance analysis</themekey>
+      </theme>
+      <place>
+        <placekt>None</placekt>
+        <placekey>Southeastern United States</placekey>
+      </place>
+    </keywords>
+    <accconst>None.  Please see 'Distribution Info' for details.</accconst>
+    <useconst>None.  Users are advised to read the dataset's metadata thoroughly to understand appropriate use and data limitations.</useconst>
+    <ptcontac>
+      <cntinfo>
+        <cntperp>
+          <cntper>Lucas Parvin</cntper>
+        </cntperp>
+        <cntaddr>
+          <addrtype>mailing and physical</addrtype>
+          <address>1887 Bellwood Pl</address>
+          <city>Auburn</city>
+          <state>AL</state>
+          <postal>36832</postal>
+          <country>United States</country>
+        </cntaddr>
+        <cntvoice>NA</cntvoice>
+        <cntemail>lkp0038@auburn.edu</cntemail>
+      </cntinfo>
+    </ptcontac>
+    <datacred>Support for this project was provided by the Alabama Department of Conservation and Natural Resources Division of Wildlife and Freshwater Fisheries (Federal Grant Award Identification Number F21AF03903) through the Wildlife and Sport Fish Restoration program.</datacred>
+  </idinfo>
+  <dataqual>
+    <attracc>
+      <attraccr>The Northern Bobwhite abundance analysis dataset contains observed counts of individual Northern Bobwhites and associated survey attributes. Counts were recorded by trained observers experienced in identifying birds by sight and sound, and surveys were conducted under favorable weather conditions to maximize detectability. Recorded counts represent the number of individuals detected during each survey interval rather than the true number of individuals present. Consequently, counts may underestimate true abundance because of imperfect detection.
+
+The habitat-suitability training and test datasets contain observed Northern Bobwhite presence locations, randomly generated pseudo-absence locations, and associated environmental predictor values. Presence records represent locations where Northern Bobwhites were detected, whereas pseudo-absence records represent randomly selected locations and do not necessarily indicate true species absence. Environmental predictor values were extracted from spatial datasets representing land cover, vegetation structure, recent fire history, topography, and geographic position. The accuracy of these values relative to true environmental conditions is dependent on the accuracy, spatial resolution, and temporal correspondence of the underlying environmental datasets.
+
+The historic (T1) and contemporary (T2) habitat-suitability rasters contain predicted relative Northern Bobwhite habitat-suitability values ranging from 0 to 1 at 30-m spatial resolution. The predictive performance of the Random Forest model used to generate these rasters was evaluated using a temporally independent historic test dataset. The model achieved an area under the receiver operating characteristic curve (AUC) of 0.864, sensitivity of 81.0%, specificity of 80.3%, balanced accuracy of 80.7%, and Cohen's Kappa of 0.613. These metrics indicate good discrimination between observed presence and randomly generated pseudo-absence locations. However, individual raster values represent modeled estimates of relative habitat suitability rather than direct measurements of habitat quality or absolute probabilities of Northern Bobwhite occurrence. The absolute accuracy of individual raster-cell predictions was not independently assessed.</attraccr>
+    </attracc>
+    <logic>Data were processed using consistent definitions, units, and spatial and temporal conventions across sampling periods. Northern Bobwhite count data were organized at the survey-visit level, with separate counts for each of three consecutive 4-minute intervals within a 12-minute survey. Survey location identifiers, survey years, and temporal classifications were used to distinguish individual survey visits and repeated visits to the same physical survey locations.
+
+The habitat-suitability training and test datasets were structured consistently, with a binary response variable distinguishing observed Northern Bobwhite presence locations (1) from randomly generated pseudo-absence locations (0). Environmental predictor definitions and units were consistent between the training and test datasets, and categorical predictor levels were aligned during analysis.
+
+All environmental predictor rasters were aligned to a common 30-m spatial grid. Historic and contemporary habitat-suitability prediction rasters were generated using the same fitted model, predictor definitions, spatial resolution, and geographic coverage to facilitate direct comparison between periods. Predicted relative habitat-suitability values range from 0 to 1, with larger values representing greater predicted habitat suitability. Areas outside the study-area boundaries are represented by missing raster values.</logic>
+    <complete>These datasets represent Northern Bobwhite observations and associated environmental characteristics within 11 wildlife management areas and special opportunity areas in Alabama during two discrete sampling periods: 2008–2010 and 2024–2026. Data do not represent a comprehensive inventory of Northern Bobwhite occurrences or populations across Alabama, and not all management areas were surveyed during both periods.
+
+The visit-level abundance dataset contains processed Northern Bobwhite count records and associated survey attributes. The habitat-suitability training dataset contains 168 observed presence locations and 168 randomly generated pseudo-absence locations from 2024–2025. The independent test dataset contains 61 observed presence locations and 61 randomly generated pseudo-absence locations from 2008–2010. Northern Bobwhite observations collected in 2026 were withheld from habitat-suitability model development and used in subsequent abundance analyses.
+
+The historic and contemporary habitat-suitability prediction rasters represent predicted relative habitat suitability at 30-m spatial resolution within the boundaries of the 11 management areas. Habitat suitability outside these boundaries was not predicted. Downstream abundance analyses were restricted to survey locations whose entire 450-m-radius neighborhood fell within a management area, allowing local habitat suitability to be characterized without truncating the surrounding landscape.</complete>
+    <lineage>
+      <procstep>
+        <procdesc>Breeding bird point-count surveys were conducted across 11 wildlife management areas and special opportunity areas in Alabama during two discrete sampling periods (2008–2010 and 2024–2026). Survey locations were randomly established using a stratified sampling design that accounted for management area size and land-cover composition, excluding wetlands, open water, and developed areas.
+
+During the historic period, 458 survey locations were visited across seven management areas. During the contemporary period, 817 survey locations were visited across ten management areas, including 202 locations that overlapped with historic survey locations. Contemporary survey locations were generally visited two to three times per breeding season, resulting in 4,425 survey visits.
+
+Surveys were conducted between mid-May and late June during morning hours by trained observers experienced in identifying birds by sight and sound. During each 12-minute point count, individual Northern Bobwhites detected visually or aurally at any distance from the survey location were recorded within three consecutive 4-minute intervals.</procdesc>
+        <procdate>20080510</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Northern Bobwhite observation records and associated survey information were processed into a standardized visit-level dataset for the historic and contemporary sampling periods. Each record represents an individual 12-minute point-count survey visit, with separate Northern Bobwhite counts for each of the three consecutive 4-minute survey intervals.
+
+Survey attributes, including geographic position, management area, survey year, survey period, survey timing, and survey location identifiers, were retained to characterize spatial and temporal variation in abundance and detection. Survey location identifiers were used to associate repeated survey visits with the same physical survey location. The resulting dataset was exported as a comma-separated values (CSV) file for subsequent abundance analyses.</procdesc>
+        <procdate>20260801</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Spatial environmental datasets were compiled to characterize habitat conditions during the historic and contemporary sampling periods. Environmental predictors were developed representing land cover, vegetation structure, recent fire history, topography, and geographic position.
+
+Temporally dynamic environmental predictors were matched to the corresponding sampling periods to represent historic and contemporary landscape conditions. Where applicable, environmental characteristics were summarized within spatial neighborhoods extending 450 m, 900 m, 1.8 km, 3.6 km, and 7.2 km to characterize habitat conditions at multiple spatial scales. Static environmental predictors were held constant between periods. All environmental predictor rasters were aligned to a common 30-m spatial grid to facilitate spatial extraction, habitat-suitability modeling, and comparison of environmental conditions between periods.</procdesc>
+        <procdate>20260801</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Northern Bobwhite presence locations were identified from point-count surveys during the historic (2008–2010) and contemporary (2024–2025) periods. Because survey non-detections do not necessarily indicate species absence and survey effort differed between periods, randomly generated pseudo-absence locations were used instead of survey non-detection locations. An equal number of presence and pseudo-absence locations was generated for each period within the corresponding management areas.
+
+Values for the candidate environmental predictors were extracted at presence and pseudo-absence locations using environmental raster datasets corresponding to each period. Observed presence locations were assigned a response value of 1, and pseudo-absence locations were assigned a response value of 0.
+
+The contemporary training dataset consisted of 168 presence locations and 168 pseudo-absence locations and was used for habitat-suitability model development. The historic test dataset consisted of 61 presence locations and 61 pseudo-absence locations and was reserved for temporally independent model evaluation. Observations collected in 2026 were withheld from both habitat-suitability model development and temporal validation. The resulting training and test datasets were exported as separate comma-separated values (CSV) files.</procdesc>
+        <procdate>20260801</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>A Random Forest classification model was developed in R using the contemporary Northern Bobwhite presence–pseudo-absence training dataset. Candidate environmental predictors were evaluated using variable-importance metrics and iterative assessments of model performance. The final model retained eight environmental predictors that collectively minimized out-of-bag classification error.
+
+Retained predictors included geographic northing, elevation, pixel-level tree canopy cover, proportion of shrub cover within 450-m and 900-m neighborhoods, proportion of deciduous forest within 1.8-km and 3.6-km neighborhoods, and proportion of recently burned habitat within a 3.6-km neighborhood.
+
+The predictive performance of the final model was evaluated using the temporally independent historic presence–pseudo-absence test dataset. Model discrimination was assessed using the area under the receiver operating characteristic curve, sensitivity, specificity, balanced accuracy, and Cohen's Kappa. Additional sensitivity analyses evaluated the influence of correlations among retained environmental predictors on model performance.</procdesc>
+        <procdate>20260801</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>The final Random Forest habitat-suitability model was applied to spatially explicit environmental predictor raster datasets representing historic and contemporary landscape conditions. Predictions were generated separately for each period using the corresponding values of temporally dynamic environmental predictors while holding static environmental predictors constant.
+
+Predictions were generated at 30-m spatial resolution and restricted to the boundaries of the 11 wildlife management areas and special opportunity areas included in the study. Each raster cell was assigned a continuous value ranging from 0 to 1 representing predicted relative Northern Bobwhite habitat suitability, with larger values indicating greater predicted suitability.
+
+The same fitted Random Forest model was used to generate both the historic (T1; 2008–2010) and contemporary (T2; 2024–2026) prediction rasters, allowing direct comparisons of predicted habitat suitability between periods. The resulting prediction rasters were exported as separate GeoTIFF files for downstream spatial and abundance analyses.</procdesc>
+        <procdate>20260801</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Historic and contemporary habitat-suitability prediction rasters were used to characterize local habitat conditions surrounding Northern Bobwhite survey locations. Mean predicted habitat suitability was calculated within a 450-m radius of each physical survey location for each period, representing habitat conditions at approximately the scale of a Northern Bobwhite home range.
+
+Because habitat-suitability predictions were restricted to management area boundaries, survey locations whose 450-m-radius neighborhoods extended beyond these boundaries were excluded from downstream abundance analyses. Of 1,073 candidate physical survey locations, 625 met this spatial inclusion criterion.
+
+Period-specific local habitat-suitability values were associated with corresponding Northern Bobwhite survey records and standardized prior to statistical modeling. These data were subsequently used in hierarchical N-mixture models to evaluate relationships between Northern Bobwhite abundance, local habitat suitability, survey period, and their interaction while accounting for variation in detection probability.</procdesc>
+        <procdate>20260801</procdate>
+      </procstep>
+    </lineage>
+  </dataqual>
+  <eainfo>
+    <detailed>
+      <enttyp>
+        <enttypl>bobwhiteAbundanceAnalysisData.csv</enttypl>
+        <enttypd>Comma Separated Value (CSV) file containing data.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>visitId</attrlabl>
+        <attrdef>Unique identifier for an individual 12-minute point-count survey visit.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Unique text identifier
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+  <attrlabl>protocol</attrlabl><attrdef>Survey program associated with the observation.
+</attrdef><attrdefs>Producer Defined</attrdefs><attrdomv>
+    <edom>
+      <edomv>ICP1</edomv>
+      <edomvd>ICP1 = historic survey program</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>ICP2</edomv>
+      <edomvd>ICP2 = contemporary survey program</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+        <attrlabl>siteId</attrlabl>
+        <attrdef>Identifier for the physical survey point; used to associate repeated visits with the same location across surveys and periods where applicable.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Unique physical-point identifier
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>pointId1</attrlabl>
+        <attrdef>Original point identifier associated with the historic ICP1 point system. May be missing when not applicable.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>NA</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>Identifier
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>pointId2</attrlabl>
+        <attrdef>Original point identifier associated with the contemporary ICP2 point system. May be missing when not available or applicable.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>NA</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>Identifier
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+  <attrlabl>wma</attrlabl><attrdef>Code identifying the Wildlife Management Area or Special Opportunity Area containing the survey point.
+</attrdef><attrdefs>Producer Defined</attrdefs><attrdomv>
+    <edom>
+      <edomv>BA</edomv>
+      <edomvd>Barbour WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>FS</edomv>
+      <edomvd>Fred T. Stimpson SOA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>PR</edomv>
+      <edomvd>Perdido River WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>US</edomv>
+      <edomvd>Upper State SOA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>CO</edomv>
+      <edomvd>Coosa WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>FH</edomv>
+      <edomvd>Freedom Hills WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>LA</edomv>
+      <edomvd>Lauderdale WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>AU</edomv>
+      <edomvd>Autauga WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>RH</edomv>
+      <edomvd>Red Hills WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>SK</edomv>
+      <edomvd>Skyline WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>BW</edomv>
+      <edomvd>Blackwater SOA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+        <attrlabl>surveyYear</attrlabl>
+        <attrdef>Calendar year in which the survey was conducted.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>2008</rdommin>
+            <rdommax>2026</rdommax>
+            <attrunit>year</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>date</attrlabl>
+        <attrdef>Calendar date on which the point-count survey was conducted.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><udom>YYYY-MM-DD
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>startTime</attrlabl>
+        <attrdef>Time at which the point-count survey began. The displayed 1899-12-31 date component is an artifact of importing time-only values from Excel and should be ignored.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><udom>Time of day
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>startMinutes</attrlabl>
+        <attrdef>Survey start time expressed as the number of minutes after midnight.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>299</rdommin>
+            <rdommax>726</rdommax>
+            <attrunit>Minutes
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>dayOfYear</attrlabl>
+        <attrdef>Ordinal day of the calendar year on which the survey was conducted, with January 1 = 1.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>130</rdommin>
+            <rdommax>181</rdommax>
+            <attrunit>Days</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+  <attrlabl>period</attrlabl><attrdef>Broad temporal survey period associated with the observation.
+</attrdef><attrdefs>Producer Defined</attrdefs><attrdomv>
+    <edom>
+      <edomv>Historic</edomv>
+      <edomvd>Historic = 2008-2010</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Contemporary</edomv>
+      <edomvd>Contemporary = 2024-2026</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+        <attrlabl>suitability</attrlabl>
+        <attrdef>Predicted Northern Bobwhite habitat suitability for the 30-m raster cell containing the survey point under habitat conditions corresponding to the relevant survey period. Continuous habitat-suitability index between 0 and 1.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.9879999756813048</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>localSuitability450</attrlabl>
+        <attrdef>Mean predicted Northern Bobwhite habitat suitability within a 450-m-radius neighborhood around the survey point under habitat conditions corresponding to the relevant survey period. Continuous habitat-suitability index between 0 and 1.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0005856768973514359</rdommin>
+            <rdommax>0.9281705382345183</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>easting</attrlabl>
+        <attrdef>Easting coordinate of the survey point in Universal Transverse Mercator Zone 16 North.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>392476.924602948</rdommin>
+            <rdommax>656045.793</rdommax>
+            <attrunit>Meters; UTM Zone 16N
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>northing</attrlabl>
+        <attrdef>Northing coordinate of the survey point in Universal Transverse Mercator Zone 16 North.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>3369104.0</rdommin>
+            <rdommax>3874327.29039094</rdommax>
+            <attrunit>Meters; UTM Zone 16N
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>count_1</attrlabl>
+        <attrdef>Number of Northern Bobwhite recorded during the first 4-minute interval of the 12-minute point-count survey.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0</rdommin>
+            <rdommax>5</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>count_2</attrlabl>
+        <attrdef>Number of Northern Bobwhite recorded during the second 4-minute interval of the 12-minute point-count survey.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0</rdommin>
+            <rdommax>4</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>count_3</attrlabl>
+        <attrdef>Number of Northern Bobwhite recorded during the third 4-minute interval of the 12-minute point-count survey.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0</rdommin>
+            <rdommax>5</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>suitability_z</attrlabl>
+        <attrdef>Standardized focal-cell habitat-suitability value, calculated by subtracting the mean suitability and dividing by its standard deviation.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>-1.5089680813354738</rdommin>
+            <rdommax>1.847266429795369</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>localSuitability450_z</attrlabl>
+        <attrdef>Standardized mean habitat suitability within 450 m of the survey point; this was the primary habitat-suitability predictor used in the abundance models.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No data due to incomplete 450-m neighborhood of suitability values.</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>-1.7037081565397356</rdommin>
+            <rdommax>1.9777380641963602</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>start_z</attrlabl>
+        <attrdef>Standardized survey start time used as a covariate of Northern Bobwhite detection probability.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>-1.892870297361705</rdommin>
+            <rdommax>2.8484433809879373</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>day_z</attrlabl>
+        <attrdef>Standardized day of year used as a covariate of Northern Bobwhite detection probability.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>-1.889263131569132</rdommin>
+            <rdommax>1.709452356231321</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>testData.csv</enttypl>
+        <enttypd>Comma Separated Value (CSV) file containing data.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>pointId1</attrlabl>
+        <attrdef>Original point identification number associated with the historic ICP1 survey system, when applicable.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>NA</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>Identifier
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>pointId2</attrlabl>
+        <attrdef>Original point identification number associated with the contemporary ICP2 survey system, when applicable.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>NA</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>Identifier
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>date</attrlabl>
+        <attrdef>Date associated with the survey record for an observed Northern Bobwhite presence.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><udom>Date
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>dataSheetNum</attrlabl>
+        <attrdef>Identification number for the survey datasheet associated with the record, when applicable.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>NA</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>Identifier
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>NOBO</attrlabl>
+        <attrdef>Response variable indicating whether the location represents an observed Northern Bobwhite presence or a randomly generated pseudo-absence.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><udom>1 = observed presence; 0 = pseudo-absence
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+  <attrlabl>wma</attrlabl><attrdef>Code identifying the Wildlife Management Area (WMA) or Special Opportunity Area (SOA) containing the location.</attrdef><attrdefs>Producer Defined</attrdefs><attrdomv><edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom></attrdomv><attrdomv>
+    <edom>
+      <edomv>US</edomv>
+      <edomvd>Upper State SOA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>LA</edomv>
+      <edomvd>Lauderdale WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>FH</edomv>
+      <edomvd>Freedom Hills WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>CO</edomv>
+      <edomvd>Coosa WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>BA</edomv>
+      <edomvd>Barbour WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>FS</edomv>
+      <edomvd>Fred T. Stimpson SOA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>PR</edomv>
+      <edomvd>Perdido River WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+        <attrlabl>easting</attrlabl>
+        <attrdef>Easting coordinate of the focal location in Universal Transverse Mercator Zone 16 North.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>393870.596311253</rdommin>
+            <rdommax>652928.346769864</rdommax>
+            <attrunit>Meters; UTM Zone 16N
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>northing</attrlabl>
+        <attrdef>Northing coordinate of the focal location in Universal Transverse Mercator Zone 16 North.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>3388447.25787806</rdommin>
+            <rdommax>3874185.86621457</rdommax>
+            <attrunit>Meters; UTM Zone 16N
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>icp1</attrlabl>
+        <attrdef>Indicator identifying the survey period associated with the record.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><udom>1 = historic ICP1; 0 = contemporary ICP2
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>elevation</attrlabl>
+        <attrdef>Elevation at the focal raster cell.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>11.2576723098755</rdommin>
+            <rdommax>260.827850341797</rdommax>
+            <attrunit>Meters</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>slope</attrlabl>
+        <attrdef>Terrain slope at the focal raster cell.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.182591885328293</rdommin>
+            <rdommax>22.1635150909424</rdommax>
+            <attrunit>Degrees
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>aspect</attrlabl>
+        <attrdef>Terrain aspect at the focal raster cell.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>3.03991913795471</rdommin>
+            <rdommax>355.236419677734</rdommax>
+            <attrunit>Degrees; 0–360
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+  <attrlabl>ecoregions</attrlabl><attrdef>Ecoregion classification associated with the focal location.</attrdef><attrdefs>Producer Defined</attrdefs><attrdomv><edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom></attrdomv><attrdomv>
+    <edom>
+      <edomv>Gulf Coastal Plain</edomv>
+      <edomvd>Gulf Coastal Plain</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Cumberland Plateau and Mountains</edomv>
+      <edomvd>Cumberland Plateau and Mountains</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+        <attrlabl>geology</attrlabl>
+        <attrdef>Geologic classification associated with the focal location, including major and minor classifications.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><udom>Categorical geology class
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>nlcdClass</attrlabl>
+        <attrdef>National Land Cover Database (NLCD) land-cover class at the focal raster cell for the corresponding landscape period.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><udom>Categorical NLCD class.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>treeCover</attrlabl>
+        <attrdef>Percent tree-canopy cover at the focal raster cell for the corresponding landscape period.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>97.649284362793</rdommax>
+            <attrunit>Percent; 0–100</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>burn</attrlabl>
+        <attrdef>Indicator of whether the focal raster cell was classified as recently burned within the corresponding 3-year burn-history window. 0 = not burned; 1 = burned.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0</rdommin>
+            <rdommax>1</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propBurn450m</attrlabl>
+        <attrdef>Proportion of the landscape classified as recently burned within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>1.0</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propBurn900m</attrlabl>
+        <attrdef>Proportion of the landscape classified as recently burned within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>1.0</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propBurn1.8km</attrlabl>
+        <attrdef>Proportion of the landscape classified as recently burned within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.908368051052094</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propBurn3.6km</attrlabl>
+        <attrdef>Proportion of the landscape classified as recently burned within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.712602734565735</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propBurn7.2km</attrlabl>
+        <attrdef>Proportion of the landscape classified as recently burned within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.652181148529053</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>meanTree450m</attrlabl>
+        <attrdef>Mean percent tree-canopy cover within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>27.6738319396973</rdommin>
+            <rdommax>91.6480102539062</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>meanTree900m</attrlabl>
+        <attrdef>Mean percent tree-canopy cover within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>48.7217750549316</rdommin>
+            <rdommax>91.0783843994141</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>meanTree1.8km</attrlabl>
+        <attrdef>Mean percent tree-canopy cover within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>53.9229583740234</rdommin>
+            <rdommax>88.7403793334961</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>meanTree3.6km</attrlabl>
+        <attrdef>Mean percent tree-canopy cover within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>54.7544136047363</rdommin>
+            <rdommax>80.0939407348633</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>meanTree7.2km</attrlabl>
+        <attrdef>Mean percent tree-canopy cover within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>56.4135093688965</rdommin>
+            <rdommax>76.7967987060547</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propOpen450m</attrlabl>
+        <attrdef>Proportion of NLCD open land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.749937117099762</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propOpen900m</attrlabl>
+        <attrdef>Proportion of NLCD open land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.560218870639801</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propOpen1.8km</attrlabl>
+        <attrdef>Proportion of NLCD open land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.000875273544806987</rdommin>
+            <rdommax>0.380918145179749</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propOpen3.6km</attrlabl>
+        <attrdef>Proportion of NLCD open land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0134998792782426</rdommin>
+            <rdommax>0.29957389831543</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propOpen7.2km</attrlabl>
+        <attrdef>Proportion of NLCD open land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0557793006300926</rdommin>
+            <rdommax>0.277706980705261</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDev450m</attrlabl>
+        <attrdef>Proportion of NLCD developed land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.129545301198959</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDev900m</attrlabl>
+        <attrdef>Proportion of NLCD developed land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.120740823447704</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDev1.8km</attrlabl>
+        <attrdef>Proportion of NLCD developed land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.00241483189165592</rdommin>
+            <rdommax>0.0721768587827682</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDev3.6km</attrlabl>
+        <attrdef>Proportion of NLCD developed land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.00587457930669188</rdommin>
+            <rdommax>0.071731798350811</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDev7.2km</attrlabl>
+        <attrdef>Proportion of NLCD developed land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0145805152133107</rdommin>
+            <rdommax>0.0720910057425499</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propWet450m</attrlabl>
+        <attrdef>Proportion of NLCD wetland land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.866533517837524</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propWet900m</attrlabl>
+        <attrdef>Proportion of NLCD wetland land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.810453832149506</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propWet1.8km</attrlabl>
+        <attrdef>Proportion of NLCD wetland land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.564049184322357</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propWet3.6km</attrlabl>
+        <attrdef>Proportion of NLCD wetland land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.389880537986755</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propWet7.2km</attrlabl>
+        <attrdef>Proportion of NLCD wetland land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.000829337688628584</rdommin>
+            <rdommax>0.461186468601227</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propShrub450m</attrlabl>
+        <attrdef>Proportion of NLCD shrubland land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.859349191188812</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propShrub900m</attrlabl>
+        <attrdef>Proportion of NLCD shrubland land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.441306740045547</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propShrub1.8km</attrlabl>
+        <attrdef>Proportion of NLCD shrubland land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.00236323848366737</rdommin>
+            <rdommax>0.386660724878311</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propShrub3.6km</attrlabl>
+        <attrdef>Proportion of NLCD shrubland land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0106794247403741</rdommin>
+            <rdommax>0.273080945014954</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propShrub7.2km</attrlabl>
+        <attrdef>Proportion of NLCD shrubland land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0223065558820963</rdommin>
+            <rdommax>0.146247610449791</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDecid450m</attrlabl>
+        <attrdef>Proportion of NLCD deciduous-forest land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>1.0</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDecid900m</attrlabl>
+        <attrdef>Proportion of NLCD deciduous-forest land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.99651563167572</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDecid1.8km</attrlabl>
+        <attrdef>Proportion of NLCD deciduous-forest land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.900230228900909</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDecid3.6km</attrlabl>
+        <attrdef>Proportion of NLCD deciduous-forest land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.734224259853363</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDecid7.2km</attrlabl>
+        <attrdef>Proportion of NLCD deciduous-forest land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.596686482429504</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propEvergreen450m</attrlabl>
+        <attrdef>Proportion of NLCD evergreen-forest land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.87617301940918</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propEvergreen900m</attrlabl>
+        <attrdef>Proportion of NLCD evergreen-forest land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.688593149185181</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propEvergreen1.8km</attrlabl>
+        <attrdef>Proportion of NLCD evergreen-forest land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.00891605485230684</rdommin>
+            <rdommax>0.60726398229599</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propEvergreen3.6km</attrlabl>
+        <attrdef>Proportion of NLCD evergreen-forest land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0447692014276981</rdommin>
+            <rdommax>0.53746235370636</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propEvergreen7.2km</attrlabl>
+        <attrdef>Proportion of NLCD evergreen-forest land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0999287590384483</rdommin>
+            <rdommax>0.536464691162109</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propMixed450m</attrlabl>
+        <attrdef>Proportion of NLCD mixed-forest land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.793768405914307</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propMixed900m</attrlabl>
+        <attrdef>Proportion of NLCD mixed-forest land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.740889370441437</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propMixed1.8km</attrlabl>
+        <attrdef>Proportion of NLCD mixed-forest land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.598397731781006</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propMixed3.6km</attrlabl>
+        <attrdef>Proportion of NLCD mixed-forest land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.2995565533638</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propMixed7.2km</attrlabl>
+        <attrdef>Proportion of NLCD mixed-forest land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>0.000170014856848866</rdommin>
+            <rdommax>0.229743927717209</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>northingPredictor</attrlabl>
+        <attrdef>Northing-derived geographic predictor used by the habitat-suitability model to represent latitude.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>3388447.25787806</rdommin>
+            <rdommax>3874185.86621457</rdommax>
+            <attrunit>Meters; UTM Zone 16N
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>trainData.csv</enttypl>
+        <enttypd>Comma Separated Value (CSV) file containing data.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>pointId1</attrlabl>
+        <attrdef>Original point identification number associated with the historic ICP1 survey system, when applicable.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>NA</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>Identifier
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>pointId2</attrlabl>
+        <attrdef>Original point identification number associated with the contemporary ICP2 survey system, when applicable.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><rdom>
+            <rdommin>3</rdommin>
+            <rdommax>2043</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>date</attrlabl>
+        <attrdef>Date associated with the survey record for an observed Northern Bobwhite presence.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom>
+        </attrdomv>
+        <attrdomv><udom>Date</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>dataSheetNum</attrlabl>
+        <attrdef>Identification number for the survey datasheet associated with the record, when applicable.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>NA</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>Identifier
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>NOBO</attrlabl>
+        <attrdef>Response variable indicating whether the location represents an observed Northern Bobwhite presence or a randomly generated pseudo-absence. 1 = observed presence; 0 = pseudo-absence
+
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>1 = observed presence; 0 = pseudo-absence
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+  <attrlabl>wma</attrlabl><attrdef>Code identifying the Wildlife Management Area (WMA) or Special Opportunity Area (SOA) containing the location.
+</attrdef><attrdefs>Producer Defined</attrdefs><attrdomv><edom>
+  <edomv>NA</edomv>
+  <edomvd>No Data</edomvd>
+  <edomvds>Producer defined</edomvds>
+</edom></attrdomv><attrdomv>
+    <edom>
+      <edomv>PR</edomv>
+      <edomvd>Perdido River WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>RH</edomv>
+      <edomvd>Red Hills WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>FH</edomv>
+      <edomvd>Freedom Hills WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>BA</edomv>
+      <edomvd>Barbour WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>US</edomv>
+      <edomvd>Upper State SOA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>AU</edomv>
+      <edomvd>Autauga WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>SK</edomv>
+      <edomvd>Skyline WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>FS</edomv>
+      <edomvd>Fred T. Stimpson SOA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>LA</edomv>
+      <edomvd>Lauderdale WMA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>BW</edomv>
+      <edomvd>Blackwater SOA</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+        <attrlabl>easting</attrlabl>
+        <attrdef>Easting coordinate of the focal location in Universal Transverse Mercator Zone 16 North.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>393398.633128318</rdommin>
+            <rdommax>656606.600711163</rdommax>
+            <attrunit>Meters; UTM Zone 16N
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>northing</attrlabl>
+        <attrdef>Northing coordinate of the focal location in Universal Transverse Mercator Zone 16 North.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>3369786.0</rdommin>
+            <rdommax>3874244.86161244</rdommax>
+            <attrunit>Meters; UTM Zone 16N
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>icp1</attrlabl>
+        <attrdef>Indicator identifying the survey period associated with the record. 1 = historic ICP1; 0 = contemporary ICP2
+
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>NA</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>1 = historic ICP1; 0 = contemporary ICP2
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>elevation</attrlabl>
+        <attrdef>Elevation at the focal raster cell.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>2.35911345481873</rdommin>
+            <rdommax>535.846130371094</rdommax>
+            <attrunit>Meters
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>slope</attrlabl>
+        <attrdef>Terrain slope at the focal raster cell.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0651008188724518</rdommin>
+            <rdommax>30.5792903900146</rdommax>
+            <attrunit>Degrees
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>aspect</attrlabl>
+        <attrdef>Terrain aspect at the focal raster cell.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>1.74991846084595</rdommin>
+            <rdommax>359.696380615234</rdommax>
+            <attrunit>Degrees; 0–360
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+  <attrlabl>ecoregions</attrlabl><attrdef>Ecoregion classification associated with the focal location.
+</attrdef><attrdefs>Producer Defined</attrdefs><attrdomv>
+    <edom>
+      <edomv>Gulf Coastal Plain</edomv>
+      <edomvd>Gulf Coastal Plain</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Southern Appalachian Ridges and Valleys</edomv>
+      <edomvd>Southern Appalachian Ridges and Valleys</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Cumberland Plateau and Mountains</edomv>
+      <edomvd>Cumberland Plateau and Mountains</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Eastern Gulf Coast Flatwoods</edomv>
+      <edomvd>Eastern Gulf Coast Flatwoods</edomvd>
+      <edomvds>Producer defined</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+        <attrlabl>geology</attrlabl>
+        <attrdef>Geologic classification associated with the focal location, including major and minor classifications.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Categorical geology class
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>nlcdClass</attrlabl>
+        <attrdef>National Land Cover Database (NLCD) land-cover class at the focal raster cell for the corresponding landscape period.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Categorical NLCD class
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>treeCover</attrlabl>
+        <attrdef>Percent tree-canopy cover at the focal raster cell for the corresponding landscape period.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0</rdommin>
+            <rdommax>98</rdommax>
+            <attrunit>Percent; 0–100
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>burn</attrlabl>
+        <attrdef>Indicator of whether the focal raster cell was classified as recently burned within the corresponding 3-year burn-history window. 0 = not burned; 1 = burned
+
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>0 = not burned; 1 = burned
+</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propBurn450m</attrlabl>
+        <attrdef>Proportion of the landscape classified as recently burned within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.822343945503235</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propBurn900m</attrlabl>
+        <attrdef>Proportion of the landscape classified as recently burned within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.601794600486755</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propBurn1.8km</attrlabl>
+        <attrdef>Proportion of the landscape classified as recently burned within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.168398156762123</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propBurn3.6km</attrlabl>
+        <attrdef>Proportion of the landscape classified as recently burned within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.0419871099293232</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propBurn7.2km</attrlabl>
+        <attrdef>Proportion of the landscape classified as recently burned within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.027625972405076</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>meanTree450m</attrlabl>
+        <attrdef>Mean percent tree-canopy cover within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>9.44058704376221</rdommin>
+            <rdommax>92.8830871582031</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>meanTree900m</attrlabl>
+        <attrdef>Mean percent tree-canopy cover within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>10.0531091690063</rdommin>
+            <rdommax>91.4700164794922</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>meanTree1.8km</attrlabl>
+        <attrdef>Mean percent tree-canopy cover within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>21.057071685791</rdommin>
+            <rdommax>90.0868835449219</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>meanTree3.6km</attrlabl>
+        <attrdef>Mean percent tree-canopy cover within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>39.1881408691406</rdommin>
+            <rdommax>86.9262924194336</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>meanTree7.2km</attrlabl>
+        <attrdef>Mean percent tree-canopy cover within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>43.8330497741699</rdommin>
+            <rdommax>84.2335205078125</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propOpen450m</attrlabl>
+        <attrdef>Proportion of NLCD open land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.897646725177765</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propOpen900m</attrlabl>
+        <attrdef>Proportion of NLCD open land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.809094846248627</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propOpen1.8km</attrlabl>
+        <attrdef>Proportion of NLCD open land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.694538116455078</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propOpen3.6km</attrlabl>
+        <attrdef>Proportion of NLCD open land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0005480893887579</rdommin>
+            <rdommax>0.483478546142578</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propOpen7.2km</attrlabl>
+        <attrdef>Proportion of NLCD open land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0111242551356554</rdommin>
+            <rdommax>0.372778534889221</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDev450m</attrlabl>
+        <attrdef>Proportion of NLCD developed land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.179465875029564</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDev900m</attrlabl>
+        <attrdef>Proportion of NLCD developed land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.194769859313965</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDev1.8km</attrlabl>
+        <attrdef>Proportion of NLCD developed land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.17836107313633</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDev3.6km</attrlabl>
+        <attrdef>Proportion of NLCD developed land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0051866099238395</rdommin>
+            <rdommax>0.105549275875092</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDev7.2km</attrlabl>
+        <attrdef>Proportion of NLCD developed land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0129643343389034</rdommin>
+            <rdommax>0.128995597362518</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propWet450m</attrlabl>
+        <attrdef>Proportion of NLCD wetland land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.980526149272919</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propWet900m</attrlabl>
+        <attrdef>Proportion of NLCD wetland land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.844936609268188</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propWet1.8km</attrlabl>
+        <attrdef>Proportion of NLCD wetland land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.682052254676819</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propWet3.6km</attrlabl>
+        <attrdef>Proportion of NLCD wetland land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.667102336883545</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propWet7.2km</attrlabl>
+        <attrdef>Proportion of NLCD wetland land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0003674514882732</rdommin>
+            <rdommax>0.519401013851166</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propShrub450m</attrlabl>
+        <attrdef>Proportion of NLCD shrubland land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.743082940578461</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propShrub900m</attrlabl>
+        <attrdef>Proportion of NLCD shrubland land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.722665965557098</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propShrub1.8km</attrlabl>
+        <attrdef>Proportion of NLCD shrubland land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.435220539569855</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propShrub3.6km</attrlabl>
+        <attrdef>Proportion of NLCD shrubland land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.251671820878983</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propShrub7.2km</attrlabl>
+        <attrdef>Proportion of NLCD shrubland land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0003988540847785</rdommin>
+            <rdommax>0.109140276908875</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDecid450m</attrlabl>
+        <attrdef>Proportion of NLCD deciduous-forest land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>1.0</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDecid900m</attrlabl>
+        <attrdef>Proportion of NLCD deciduous-forest land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>1.0</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDecid1.8km</attrlabl>
+        <attrdef>Proportion of NLCD deciduous-forest land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.991162538528442</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDecid3.6km</attrlabl>
+        <attrdef>Proportion of NLCD deciduous-forest land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.978004693984985</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propDecid7.2km</attrlabl>
+        <attrdef>Proportion of NLCD deciduous-forest land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.959426403045654</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propEvergreen450m</attrlabl>
+        <attrdef>Proportion of NLCD evergreen-forest land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.922552347183228</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propEvergreen900m</attrlabl>
+        <attrdef>Proportion of NLCD evergreen-forest land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.918924152851105</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propEvergreen1.8km</attrlabl>
+        <attrdef>Proportion of NLCD evergreen-forest land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.786489248275757</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propEvergreen3.6km</attrlabl>
+        <attrdef>Proportion of NLCD evergreen-forest land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>6.57707205391489e-05</rdommin>
+            <rdommax>0.618812203407288</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propEvergreen7.2km</attrlabl>
+        <attrdef>Proportion of NLCD evergreen-forest land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0017511898186057</rdommin>
+            <rdommax>0.490302473306656</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propMixed450m</attrlabl>
+        <attrdef>Proportion of NLCD mixed-forest land-cover classes within 450 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.881166338920593</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propMixed900m</attrlabl>
+        <attrdef>Proportion of NLCD mixed-forest land-cover classes within 900 m of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.746455430984497</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propMixed1.8km</attrlabl>
+        <attrdef>Proportion of NLCD mixed-forest land-cover classes within 1.8 km of the focal location.
+Proportion of NLCD mixed-forest land-cover classes within 1.8 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.594332695007324</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propMixed3.6km</attrlabl>
+        <attrdef>Proportion of NLCD mixed-forest land-cover classes within 3.6 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.517788171768188</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>propMixed7.2km</attrlabl>
+        <attrdef>Proportion of NLCD mixed-forest land-cover classes within 7.2 km of the focal location.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.324321806430817</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>northingPredictor</attrlabl>
+        <attrdef>Northing-derived geographic predictor used by the habitat-suitability model to represent latitude.
+</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv><rdom>
+            <rdommin>3369775.21445321</rdommin>
+            <rdommax>3874244.86161244</rdommax>
+            <attrunit>Meters; UTM Zone 16N
+</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>nobo_prediction_t1_masked.tif</enttypl>
+        <enttypd>Raster geospatial data file.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>Value</attrlabl>
+        <attrdef>Continuous numeric value assigned to each raster cell representing predicted relative Northern Bobwhite habitat suitability during the historic period (2008–2010), based on the fitted Random Forest habitat-suitability model and retained environmental predictors. 30 m x 30 m resolution.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.98000001907349</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>nobo_prediction_t2_masked.tif</enttypl>
+        <enttypd>Raster geospatial data file.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>Value</attrlabl>
+        <attrdef>Continuous numeric value assigned to each raster cell representing predicted relative Northern Bobwhite habitat suitability during the contemporary period (2024–2025), omitting 2026 for downstream sensitivity analyses, based on the fitted Random Forest habitat-suitability model and retained environmental predictors. 30 m x 30 m resolution.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.99000000953674</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+    </detailed>
+  </eainfo>
+  <distinfo>
+    <distrib>
+      <cntinfo>
+        <cntorgp>
+          <cntorg>U.S. Geological Survey</cntorg>
+          <cntper>GS ScienceBase</cntper>
+        </cntorgp>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>Denver Federal Center, Building 810, Mail Stop 302</address>
+          <city>Denver</city>
+          <state>CO</state>
+          <postal>80225</postal>
+          <country>United States</country>
+        </cntaddr>
+        <cntvoice>1-888-275-8747</cntvoice>
+        <cntemail>sciencebase@usgs.gov</cntemail>
+      </cntinfo>
+    </distrib>
+    <distliab>Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty.</distliab>
+    <stdorder>
+      <digform><digtinfo>
+          <formname>Digital Data</formname>
+        </digtinfo>
+        <digtopt><onlinopt><computer><networka><networkr>https://github.com/ValenteLab/bobwhiteDeclinesTmp.git</networkr></networka></computer></onlinopt></digtopt></digform>
+      <fees>None</fees>
+    </stdorder>
+  </distinfo>
+  <metainfo>
+    <metd>20261130</metd>
+    <metc>
+      <cntinfo>
+        <cntperp>
+          <cntper>Lucas K. Parvin</cntper>
+        </cntperp>
+        <cntpos>Graduate Research Assistant</cntpos>
+        <cntaddr>
+          <addrtype>mailing and physical</addrtype>
+          <address>1887 Bellwood Pl.</address>
+          <city>Auburn</city>
+          <state>AL</state>
+          <postal>36832</postal>
+          <country>United States</country>
+        </cntaddr>
+        <cntvoice>NA</cntvoice>
+        <cntemail>lkp0038@auburn.edu</cntemail>
+      </cntinfo>
+    </metc>
+    <metstdn>FGDC Biological Data Profile of the Content Standard for Digital Geospatial Metadata</metstdn>
+    <metstdv>FGDC-STD-001.1-1999</metstdv>
+  </metainfo>
+</metadata>
